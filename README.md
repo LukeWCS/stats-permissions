@@ -5,4 +5,4 @@ Extension for phpBB - Allows to define independent permissions for viewing stati
 
 ### Requirements
 * phpBB 3.3.0 - 3.3.x
-* PHP 7.4.0 - 8.4.x
+* PHP 8.0.0 - 8.5.x

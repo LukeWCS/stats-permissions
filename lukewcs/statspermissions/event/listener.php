@@ -17,31 +17,18 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class listener implements EventSubscriberInterface
 {
-	protected const  PERM_STATS		= 1;
-	protected const  PERM_NEWEST	= 2;
-
-	protected object $config;
-	protected object $template;
-	protected object $language;
-	protected object $auth;
-	protected object $user;
-	protected object $phpbb_dispatcher;
+	private const PERM_STATS	= 1;
+	private const PERM_NEWEST	= 2;
 
 	public function __construct(
-		\phpbb\config\config $config,
-		\phpbb\template\template $template,
-		\phpbb\language\language $language,
-		\phpbb\auth\auth $auth,
-		\phpbb\user $user,
-		\phpbb\event\dispatcher_interface $dispatcher
+		protected \phpbb\config\config $config,
+		protected \phpbb\template\template $template,
+		protected \phpbb\language\language $language,
+		protected \phpbb\auth\auth $auth,
+		protected \phpbb\user $user,
+		protected \phpbb\event\dispatcher_interface $phpbb_dispatcher,
 	)
 	{
-		$this->config			= $config;
-		$this->template			= $template;
-		$this->language			= $language;
-		$this->auth				= $auth;
-		$this->user				= $user;
-		$this->phpbb_dispatcher = $dispatcher;
 	}
 
 	public static function getSubscribedEvents(): array

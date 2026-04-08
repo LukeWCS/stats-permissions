@@ -1,3 +1,15 @@
+### 1.2.2-b1
+* Fix: Im ACP Modul sollte unterhalb des Titels in der Beschreibung der tatsächliche Erweiterung-Name angezeigt werden, aber durch eine Änderung in 1.2.1 war das nicht mehr gegeben.
+* PHP:
+  * Code verwendet jetzt 8.0 Features.
+* `ext.php`/`composer.json` angepasst:
+  * PHP: 7.4.0-8.4.x -> 8.0.0-8.5.x
+* ACP-Template:
+  * Aktuelle Makros `switch()` und `notes()` von Toggle Control 1.3.1 übernommen.
+* CSS:
+  * Auf Nested CSS umgestellt.
+  * Auf Kirk-Toggles 2.0 aktualisiert.
+
 ### 1.2.1
 * Release (2024-12-14)
 * PHP:

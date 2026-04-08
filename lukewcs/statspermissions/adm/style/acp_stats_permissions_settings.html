@@ -12,12 +12,10 @@
 
 {% INCLUDE 'overall_header.html' %}
 
-{% set switch_type = TOGGLECTRL_TYPE ?? 'toggle' %}
-
 <a id="maincontent"></a>
 
 <h1>{{ lang('STATS_PERMISSIONS_CONFIG_TITLE') }}</h1>
-<p>{{ lang('STATS_PERMISSIONS_CONFIG_DESC', STATS_PERMISSIONS_METADATA.EXT_NAME) }}</p>
+<p>{{ lang('STATS_PERMISSIONS_CONFIG_DESC', STATS_PERMISSIONS_METADATA.ext_name) }}</p>
 
 {{ _self.notes(STATS_PERMISSIONS_NOTES) }}
 
@@ -28,14 +26,14 @@
 		<dl>
 			<dt><label>{{ lang('STATS_PERMISSIONS_ADMIN_MODE') ~ lang('COLON') }}</label><br><span>{{ lang('STATS_PERMISSIONS_ADMIN_MODE_EXP') }}</span></dt>
 			<dd>
-				{{ _self.switch('stats_permissions_admin_mode', STATS_PERMISSIONS_ADMIN_MODE, switch_type) }}
+				{{ _self.switch('stats_permissions_admin_mode', STATS_PERMISSIONS_ADMIN_MODE) }}
 			</dd>
 		</dl>
 
 		<dl>
 			<dt><label>{{ lang('STATS_PERMISSIONS_USE_PERMISSIONS') ~ lang('COLON') }}</label><br><span>{{ lang('STATS_PERMISSIONS_USE_PERMISSIONS_EXP') }}</span></dt>
 			<dd>
-				{{ _self.switch('stats_permissions_use_permissions', STATS_PERMISSIONS_USE_PERMISSIONS, switch_type) }}
+				{{ _self.switch('stats_permissions_use_permissions', STATS_PERMISSIONS_USE_PERMISSIONS) }}
 			</dd>
 		</dl>
 
@@ -49,16 +47,16 @@
 		<dl class="simple_permissions">
 			<dt><label>{{ lang('STATS_PERMISSIONS_PERM_FOR_GUESTS') ~ lang('COLON') }}</label><br><span>{{ lang('STATS_PERMISSIONS_PERM_FOR_GUESTS_EXP') }}</span></dt>
 			<dd>
-				{{ _self.switch('stats_permissions_perm_for_guests_stats'	, STATS_PERMISSIONS_PERM_FOR_GUESTS b-and 1, switch_type) }} {{ lang('STATS_PERMISSIONS_PERM_STATS') }}<br>
-				{{ _self.switch('stats_permissions_perm_for_guests_newest'	, STATS_PERMISSIONS_PERM_FOR_GUESTS b-and 2, switch_type) }} {{ lang('STATS_PERMISSIONS_PERM_NEWEST') }}<br>
+				{{ _self.switch('stats_permissions_perm_for_guests_stats'	, STATS_PERMISSIONS_PERM_FOR_GUESTS b-and 1) }} {{ lang('STATS_PERMISSIONS_PERM_STATS') }}<br>
+				{{ _self.switch('stats_permissions_perm_for_guests_newest'	, STATS_PERMISSIONS_PERM_FOR_GUESTS b-and 2) }} {{ lang('STATS_PERMISSIONS_PERM_NEWEST') }}<br>
 			</dd>
 		</dl>
 
 		<dl class="simple_permissions">
 			<dt><label>{{ lang('STATS_PERMISSIONS_PERM_FOR_BOTS') ~ lang('COLON') }}</label><br><span>{{ lang('STATS_PERMISSIONS_PERM_FOR_BOTS_EXP') }}</span></dt>
 			<dd>
-				{{ _self.switch('stats_permissions_perm_for_bots_stats'		, STATS_PERMISSIONS_PERM_FOR_BOTS b-and 1, switch_type) }} {{ lang('STATS_PERMISSIONS_PERM_STATS') }}<br>
-				{{ _self.switch('stats_permissions_perm_for_bots_newest'	, STATS_PERMISSIONS_PERM_FOR_BOTS b-and 2, switch_type) }} {{ lang('STATS_PERMISSIONS_PERM_NEWEST') }}<br>
+				{{ _self.switch('stats_permissions_perm_for_bots_stats'		, STATS_PERMISSIONS_PERM_FOR_BOTS b-and 1) }} {{ lang('STATS_PERMISSIONS_PERM_STATS') }}<br>
+				{{ _self.switch('stats_permissions_perm_for_bots_newest'	, STATS_PERMISSIONS_PERM_FOR_BOTS b-and 2) }} {{ lang('STATS_PERMISSIONS_PERM_NEWEST') }}<br>
 
 			</dd>
 		</dl>
@@ -94,13 +92,15 @@
 {% INCLUDEJS '@lukewcs_statspermissions/acp_stats_permissions_settings.js' %}
 {% INCLUDECSS '@lukewcs_statspermissions/acp_stats_permissions_settings.css' %}
 
-{% macro switch(name, checked = false, type = 'toggle') -%}
-	{% if type == 'toggle' || type == 'checkbox' -%}
-		<input type="checkbox"{{ type == 'toggle' ? ' class="toggle"' }} name="{{ name }}" value="1"{{ checked ? ' checked' }}>
+{% macro switch(name, checked = false, type = null) -%}
+	{% set type = type ?? (TOGGLECTRL_TYPE in ['toggle', 'checkbox', 'radio'] ? TOGGLECTRL_TYPE : 'toggle') -%}
+	{% if type in ['toggle', 'checkbox'] -%}
+		<input type="checkbox" class="{{ type }}" name="{{ name }}" value="1"{{ checked ? ' checked' }}>
 	{%- elseif type == 'radio' -%}
 		<label><input type="radio" class="radio" name="{{ name }}" value="1"{{ checked ? ' checked' }}> {{ lang('YES') }}</label>
 		<label><input type="radio" class="radio" name="{{ name }}" value="0"{{ !checked ? ' checked' }}> {{ lang('NO') }}</label>
 	{%- endif %}
+	{#- v1.3.1 #}
 {%- endmacro %}
 
 {% macro js_button(name, lang_var) -%}
@@ -108,21 +108,22 @@
 {%- endmacro %}
 
 {% macro notes(notes) %}
+	{% set note_dot = notes|length > 1 ? '&bull; ' %}
 	{% if notes|length %}
 		<div class="successbox notice">
 			{% for note in notes %}
-				<p>{{ note }}</p>
+				<p>{{ note_dot }}{{ note }}</p>
 			{% endfor %}
 		</div>
 	{% endif %}
 {% endmacro %}
 
 {% macro footer(metadata) %}
-	<p class="{{ metadata.class  }}">
+	<p class="{{ metadata.class }}">
 		{{ metadata.ext_name }} {{ metadata.ext_ver }} &copy; {{ metadata.ext_copyright }}
 		{% if metadata.lang_ver is defined %}
 			<br>
-			{{ metadata.lang_desc|e('html') }} {{ metadata.lang_ver|e('html') }} &bull; {{ metadata.lang_author|e('html') }}
+			{{ metadata.lang_desc|e('html') }} {{ metadata.lang_ver|e('html') }} &copy; {{ metadata.lang_author|e('html') }}
 		{% endif %}
 	</p>
 {% endmacro %}

@@ -15,30 +15,18 @@ namespace lukewcs\statspermissions\controller;
 
 class acp_stats_permissions_controller
 {
-	protected object $config;
-	protected object $template;
-	protected object $language;
-	protected object $request;
-	protected object $ext_manager;
-
 	protected array  $metadata;
 	public    string $u_action;
 
 	public function __construct(
-		\phpbb\config\config $config,
-		\phpbb\template\template $template,
-		\phpbb\language\language $language,
-		\phpbb\request\request $request,
-		\phpbb\extension\manager $ext_manager
+		protected \phpbb\config\config $config,
+		protected \phpbb\template\template $template,
+		protected \phpbb\language\language $language,
+		protected \phpbb\request\request $request,
+		protected \phpbb\extension\manager $ext_manager,
 	)
 	{
-		$this->config		= $config;
-		$this->template		= $template;
-		$this->language		= $language;
-		$this->request		= $request;
-		$this->ext_manager	= $ext_manager;
-
-		$this->metadata		= $this->ext_manager->create_extension_metadata_manager('lukewcs/statspermissions')->get_metadata('all');
+		$this->metadata = $this->ext_manager->create_extension_metadata_manager('lukewcs/statspermissions')->get_metadata('all');
 	}
 
 	public function module_settings(): void
@@ -70,8 +58,7 @@ class acp_stats_permissions_controller
 			trigger_error($this->language->lang('STATS_PERMISSIONS_MSG_SAVED_SETTINGS') . adm_back_link($this->u_action));
 		}
 
-		$lang_outdated_msg	= $this->lang_ver_check_msg('STATS_PERMISSIONS_LANG_VER', 'STATS_PERMISSIONS_MSG_LANGUAGEPACK_OUTDATED');
-		if ($lang_outdated_msg)
+		if ($lang_outdated_msg	= $this->lang_ver_check_msg('STATS_PERMISSIONS_LANG_VER', 'STATS_PERMISSIONS_MSG_LANGUAGEPACK_OUTDATED'))
 		{
 			$notes[] = $lang_outdated_msg;
 		}

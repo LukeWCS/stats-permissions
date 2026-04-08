@@ -1,15 +1,24 @@
+### 1.2.2
+(2026-04-)
+
+* Fix: Im ACP Modul sollte unterhalb des Titels in der Beschreibung der tatsächliche Erweiterung-Name angezeigt werden, aber durch eine Änderung in 1.2.1 war das nicht mehr gegeben.
+* Technik auf den Stand von Extension Manager Plus 3.1 gebracht, Details im Build Changelog.
+* Anpassung für Toggle Control 1.3.
+* Die Voraussetzungen haben sich geändert:
+  * PHP: 8.0.0 - 8.5.x (Bisher: 7.4.0 - 8.4.x)
+
 ### 1.2.1
 (2024-12-14)
 
 * Die Voraussetzungen haben sich geändert:
   * PHP: 7.4.0 - 8.4.x (Bisher: 7.1.3 - 8.3.x)
-* Technik auf den Stand von EMP 3.0 gebracht, Details im Build Changelog.
+* Technik auf den Stand von Extension Manager Plus 3.0 gebracht, Details im Build Changelog.
 
 ### 1.2.0
 (2024-03-29)
 
 * Die Unterstützung für phpBB 3.2 wurde aufgegeben, Minimum ist jetzt phpBB 3.3.0.
-* Rechtesystem: Von LFWWH 2.2.0 die Änderungen am vereinfachten Berechtigungssystem übernommen.
+* Rechtesystem: Von LF Who Was Here 2.2.0 die Änderungen am vereinfachten Berechtigungssystem übernommen.
   * Das vereinfachte Berechtigungssystem in einen eigenen Abschnitt gesetzt und eine kleine Erklärung hinzugefügt.
   * Statt einem Dropdown-Menü mit 4 Optionen, dienen jetzt 2 separate Schalter pro Gruppe für die Wahl der Berechtigungen.
 * Code Optimierung.
@@ -19,7 +28,7 @@
 
 * Freigegeben für PHP 8.3.
 * Erweiterung ist jetzt kompatibel mit Toggle Control. Somit können Administratoren zentral an einer Stelle entscheiden, ob für Ja/Nein Schalter Radio Buttons, Checkboxen oder Toggles verwendet werden sollen.
-* Technik auf den Stand von EMP 2.0 gebracht, Details im Build Changelog.
+* Technik auf den Stand von Extension Manager Plus 2.0 gebracht, Details im Build Changelog.
 
 ### 1.0.2
 (2023-02-12)

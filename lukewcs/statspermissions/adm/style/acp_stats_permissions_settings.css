@@ -1,4 +1,4 @@
-/* GENERAL */
+/* GENERAL >>> */
 
 .stats_permissions_footer {
 	margin-top: 1em;
@@ -6,40 +6,51 @@
 	font-size: .75em;
 }
 
-/* SETTINGS */
+/* <<< GENERAL */
 
-[type=button][name*="stats_permissions_"],
-.submit-buttons input[type=submit],
-.submit-buttons input[type=button] {
+/* SETTINGS >>> */
+
+/* [type=button][name^="stats_permissions_"], */
+/* .submit-buttons input[type=submit], */
+/* .submit-buttons input[type=button] { */
+	/* padding: 3px 4px; */
+/* } */
+
+input[type=button][name^="stats_permissions_"],
+.submit-buttons input:is([type="submit"], [type="reset"], [type="button"]) {
 	padding: 3px 4px;
 }
 
 legend {
-	top: 0;
-	margin-left: -11px;
-	padding: 2px 10px;
-	border-radius: 5px 5px 0 0;
+	background: inherit;
+	margin: 2px 0 0 -11px;
 	border-top: inherit;
 	border-left: inherit;
-	background-color: inherit;
+	border-radius: 5px 5px 0 0;
+	padding: 2px 10px;
+	top: 0;
+
+	& + .legend_explain {
+		width: 45%;
+	}
+
+	&.legend_sub {
+		border: 0;
+		margin: 1em 0;
+		padding: 0;
+		display: flex;
+		white-space: nowrap;
+
+		&:after {
+			content: "";
+			border-bottom: 1px solid #cccccc;
+			width: 100%;
+			margin: 0 0 0.5em 1em;
+		}
+	}
 }
 
-legend.legend_sub {
-	border: 0;
-	margin: 1em 0;
-	padding: 0;
-	display: flex;
-	white-space: nowrap;
-}
-
-legend.legend_sub:after {
-	content: "";
-	border-bottom: 1px solid #cccccc;
-	width: 100%;
-	margin: 0 0 0.5em 1em;
-}
-
-fieldset dt label {
+fieldset :is(dt, dd) label {
 	cursor: inherit;
 }
 
@@ -47,66 +58,76 @@ fieldset dt label {
 	line-height: 2em;
 }
 
-/*
-* phpBB ACP Toggles - A CSS class that makes it easy to display checkboxes as toggles.
-* Source     : https://danklammer.com/articles/simple-css-toggle-switch/
-* Revision by: Kirk (customization and optimization), LukeWCS (optimization)
-*/
-
 .toggle {
-	-webkit-appearance: none;
-	-moz-appearance: none;
+	/* phpBB Kirk Toggles 2.0 - A CSS class that makes it easy to display checkboxes as toggles.
+	   Source     : https://danklammer.com/articles/simple-css-toggle-switch/
+	   Revision by: Kirk (customization and optimization), LukeWCS (optimization) */
+
+	/* Kirk style: */
+	/* --background-transition: ease 0.3s; */
+	/* --background-color-off: #a00; */
+	/* --background-color-on: #3fa651; */
+	/* --slider-transition: all cubic-bezier(0.3, 1.5, 0.7, 1) 0.3s; */
+
 	appearance: none;
+	position: relative;
 	width: 38px;
 	height: 17px;
-	position: relative;
 	border-radius: 50px;
 	cursor: pointer;
 	font-family: FontAwesome;
-	transition: background-color 0.2s;
+	transition: var(--background-transition, 0.2s);
+
+	&,
+	&:hover,
+	&:focus {
+		background: var(--background-color-off, #ccc);
+		border: none;
+		color: #000;
+	}
+
+	&:before {
+		content: "\f00d";
+		justify-content: center;
+		position: absolute;
+		top: 2px;
+		left: 22px;
+		width: 14px;
+		height: 13px;
+		background: #fff;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		transition: var(--slider-transition, 0.2s);
+	}
+
+	&:checked {
+		background: var(--background-color-on, #3b87ab);
+
+		&:before {
+			content: "\f00c";
+			left: 2px;
+		}
+	}
 }
 
-.toggle:before {
-	position: absolute;
-	width: 14px;
-	height: 13px;
-	background-color: #ffffff;
-	top: 2px;
-	border-radius: 50%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	left: 22px;
-	content: "\f00d";
-	transition: 0.2s;
-}
+/* <<< SETTINGS */
 
-.toggle,
-.toggle:hover,
-.toggle:focus {
-	background-color: #cccccc;
-	border: none;
-	color: #000000;
-}
-
-.toggle:checked {
-	background-color: #3b87ab;
-}
-
-.toggle:checked:before {
-	left: 2px;
-	content: "\f00c";
-}
-
-/* RESPONSIVE */
+/* RESPONSIVE >>> */
 
 @media (max-width: 700px) {
 	legend {
 		margin-left: -6px;
 		padding: 2px 5px;
+
+		& + .legend_explain {
+			width: auto;
+		}
 	}
 
 	#stats_permissions_form dd {
-		margin-top: .5em;
+		margin: 0.5em 0 0 0;
 	}
 }
+
+/* <<< RESPONSIVE */
