@@ -71,19 +71,19 @@ class listener implements EventSubscriberInterface
 				$permission_stats = $this->auth->acl_gets('u_stats_permissions_show_stats');
 				$permission_newest = $this->auth->acl_gets('u_stats_permissions_show_newest');
 			}
-			else
+			else /* use simplified permissions */
 			{
-				if ($this->user->data['user_id'] != ANONYMOUS && empty($this->user->data['is_bot']))	/* user */
+				if ($this->user->data['user_id'] != ANONYMOUS && empty($this->user->data['is_bot'])) /* user */
 				{
 					$permission_stats = true;
 					$permission_newest = true;
 				}
-				else if (!empty($this->user->data['is_bot']))	/* bot */
+				else if (!empty($this->user->data['is_bot'])) /* bot */
 				{
 					$permission_stats	= $this->config['stats_permissions_perm_for_bots'] & self::PERM_STATS;
 					$permission_newest	= $this->config['stats_permissions_perm_for_bots'] & self::PERM_NEWEST;
 				}
-				else	/* guest */
+				else /* guest */
 				{
 					$permission_stats	= $this->config['stats_permissions_perm_for_guests'] & self::PERM_STATS;
 					$permission_newest	= $this->config['stats_permissions_perm_for_guests'] & self::PERM_NEWEST;

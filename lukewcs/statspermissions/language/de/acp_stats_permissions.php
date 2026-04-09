@@ -44,7 +44,7 @@ $lang = array_merge($lang, [
 	'STATS_PERMISSIONS_CONFIG_TITLE'				=> 'Statistik-Berechtigungen',
 	'STATS_PERMISSIONS_CONFIG_DESC' 				=> 'Hier kannst du die Einstellungen für die Erweiterung <strong>%s</strong> ändern.',
 
-	// config section 1
+	// config SECTION_PERMISSIONS
 	'STATS_PERMISSIONS_SECTION_PERMISSIONS'			=> 'Berechtigungen',
 	'STATS_PERMISSIONS_ADMIN_MODE'					=> 'Administrator-Modus',
 	'STATS_PERMISSIONS_ADMIN_MODE_EXP'				=> 'Dieser Modus setzt alle Berechtigungssysteme außer Kraft und nur Benutzer mit administrativen Rechten können die Statistik sehen. Hilfreich wenn die Statistik kurzfristig für andere nicht sichtbar sein soll.',
@@ -59,7 +59,7 @@ $lang = array_merge($lang, [
 	'STATS_PERMISSIONS_PERM_NEWEST'					=> 'Neuestes Mitglied',
 	'STATS_PERMISSIONS_PERM_STATS'					=> 'Statistik',
 
-	// config section 2
+	// config SECTION_RESET
 	'STATS_PERMISSIONS_SECTION_RESET'				=> 'Zurücksetzen',
 	'STATS_PERMISSIONS_DEFAULTS'					=> 'Einstellungen zurücksetzen',
 	'STATS_PERMISSIONS_DEFAULTS_EXP'				=> 'Setzt alle Einstellungen dieser Seite auf den Installationsstandard zurück.',

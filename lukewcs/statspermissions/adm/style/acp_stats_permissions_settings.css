@@ -10,12 +10,6 @@
 
 /* SETTINGS >>> */
 
-/* [type=button][name^="stats_permissions_"], */
-/* .submit-buttons input[type=submit], */
-/* .submit-buttons input[type=button] { */
-	/* padding: 3px 4px; */
-/* } */
-
 input[type=button][name^="stats_permissions_"],
 .submit-buttons input:is([type="submit"], [type="reset"], [type="button"]) {
 	padding: 3px 4px;

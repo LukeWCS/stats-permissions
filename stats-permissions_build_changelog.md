@@ -1,4 +1,8 @@
-### 1.2.2-b1
+### 1.2.2
+* Release (2026-04-09)
+* Code bereinigt.
+
+#### 1.2.2-b1
 * Fix: Im ACP Modul sollte unterhalb des Titels in der Beschreibung der tatsächliche Erweiterung-Name angezeigt werden, aber durch eine Änderung in 1.2.1 war das nicht mehr gegeben.
 * PHP:
   * Code verwendet jetzt 8.0 Features.

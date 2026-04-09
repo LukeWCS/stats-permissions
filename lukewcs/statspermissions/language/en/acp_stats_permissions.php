@@ -44,7 +44,7 @@ $lang = array_merge($lang, [
 	'STATS_PERMISSIONS_CONFIG_TITLE'				=> 'Stats Permissions',
 	'STATS_PERMISSIONS_CONFIG_DESC' 				=> 'Here you can change the settings for the <strong>%s</strong> extension.',
 
-	// config section 1
+	// config SECTION_PERMISSIONS
 	'STATS_PERMISSIONS_SECTION_PERMISSIONS'			=> 'Permissions',
 	'STATS_PERMISSIONS_ADMIN_MODE'					=> 'Administrator mode',
 	'STATS_PERMISSIONS_ADMIN_MODE_EXP'				=> 'This mode overrides all permissions systems and only users with administrative rights can see the statistics. Helpful if the statistics should not be visible to others at short notice.',
@@ -59,7 +59,7 @@ $lang = array_merge($lang, [
 	'STATS_PERMISSIONS_PERM_NEWEST'					=> 'Newest member',
 	'STATS_PERMISSIONS_PERM_STATS'					=> 'Statistics',
 
-	// config section 2
+	// config SECTION_RESET
 	'STATS_PERMISSIONS_SECTION_RESET'				=> 'Reset',
 	'STATS_PERMISSIONS_DEFAULTS'					=> 'Reset settings',
 	'STATS_PERMISSIONS_DEFAULTS_EXP'				=> 'Resets all settings of this page to the installation standard.',

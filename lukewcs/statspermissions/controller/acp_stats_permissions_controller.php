@@ -42,23 +42,24 @@ class acp_stats_permissions_controller
 			{
 				trigger_error($this->language->lang('FORM_INVALID') . adm_back_link($this->u_action), E_USER_WARNING);
 			}
-			// config section 1
-			$this->config->set('stats_permissions_admin_mode'			, $this->request->variable('stats_permissions_admin_mode', 0));
-			$this->config->set('stats_permissions_use_permissions'		, $this->request->variable('stats_permissions_use_permissions', 0));
+
+			// config SECTION_PERMISSIONS
+			$this->config->set('stats_permissions_admin_mode'		, $this->request->variable('stats_permissions_admin_mode', 0));
+			$this->config->set('stats_permissions_use_permissions'	, $this->request->variable('stats_permissions_use_permissions', 0));
 
 			$perm_for_guests =	$this->request->variable('stats_permissions_perm_for_guests_stats', 0)	? 1 : 0;
 			$perm_for_guests +=	$this->request->variable('stats_permissions_perm_for_guests_newest', 0)	? 2 : 0;
-			$this->config->set('stats_permissions_perm_for_guests'		, $perm_for_guests);
+			$this->config->set('stats_permissions_perm_for_guests'	, $perm_for_guests);
 
 			$perm_for_bots =	$this->request->variable('stats_permissions_perm_for_bots_stats', 0)	? 1 : 0;
 			$perm_for_bots +=	$this->request->variable('stats_permissions_perm_for_bots_newest', 0)	? 2 : 0;
-			$this->config->set('stats_permissions_perm_for_bots'		, $perm_for_bots);
+			$this->config->set('stats_permissions_perm_for_bots'	, $perm_for_bots);
 
 			// config end
 			trigger_error($this->language->lang('STATS_PERMISSIONS_MSG_SAVED_SETTINGS') . adm_back_link($this->u_action));
 		}
 
-		if ($lang_outdated_msg	= $this->lang_ver_check_msg('STATS_PERMISSIONS_LANG_VER', 'STATS_PERMISSIONS_MSG_LANGUAGEPACK_OUTDATED'))
+		if ($lang_outdated_msg = $this->lang_ver_check_msg('STATS_PERMISSIONS_LANG_VER', 'STATS_PERMISSIONS_MSG_LANGUAGEPACK_OUTDATED'))
 		{
 			$notes[] = $lang_outdated_msg;
 		}

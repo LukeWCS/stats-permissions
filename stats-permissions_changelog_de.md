@@ -1,5 +1,5 @@
 ### 1.2.2
-(2026-04-)
+(2026-04-09)
 
 * Fix: Im ACP Modul sollte unterhalb des Titels in der Beschreibung der tatsächliche Erweiterung-Name angezeigt werden, aber durch eine Änderung in 1.2.1 war das nicht mehr gegeben.
 * Technik auf den Stand von Extension Manager Plus 3.1 gebracht, Details im Build Changelog.
